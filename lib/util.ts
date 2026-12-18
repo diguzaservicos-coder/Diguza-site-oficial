@@ -9,3 +9,5 @@ export function embedUrl(url: string) {
 }
 export const ytThumb = (url: string) => { const m = embedUrl(url)?.match(/embed\/([\w-]{11})/); return m ? `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg` : null; };
 export const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString('pt-PT', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : '');
+// Ficheiros locais (videos/…, partners/…) guardados com caminho relativo: no site (Next) vão para a raiz; na versão de ficheiro único mantêm-se relativos.
+export const asset = (u?: string | null) => (u && /^(videos|partners)\//.test(u) && process.env.NEXT_PUBLIC_STATIC !== '1' ? '/' + u : u || '');

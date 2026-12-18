@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getPartners } from '@/lib/data';
+import { asset } from '@/lib/util';
 
 export const metadata: Metadata = { title: 'Parceiros', description: 'Pessoas e agências que já colaboraram com a Diguza Serviços.' };
 const KIND: Record<string, string> = { pessoa: 'Profissional', agencia: 'Agência', empresa: 'Empresa' };
@@ -14,7 +15,7 @@ export default async function Partners() {
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((p) => (
           <article key={p.id} className="rounded-2xl border border-slate-200 p-6">
-            {p.logo_url ? <img src={p.logo_url} alt="" loading="lazy" className="h-16 w-16 rounded-full object-cover" /> : <span className="grid h-16 w-16 place-items-center rounded-full bg-navy text-2xl font-bold text-white">{p.name[0]}</span>}
+            {p.logo_url ? <img src={asset(p.logo_url)} alt="" loading="lazy" className="h-16 w-16 rounded-full object-cover" /> : <span className="grid h-16 w-16 place-items-center rounded-full bg-navy text-2xl font-bold text-white">{p.name[0]}</span>}
             <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-blue">{KIND[p.kind]}</p>
             <h2 className="text-xl font-semibold">{p.name}</h2>
             {p.role && <p className="text-slate-600">{p.role}</p>}

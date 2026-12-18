@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { asset } from '@/lib/util';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import CaseStudy from '@/components/CaseStudy';
@@ -10,7 +11,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const p = await getProject((await params).slug);
   if (!p) return { title: 'Projecto não encontrado' };
   const title = p.seo_title || p.title, description = p.seo_description || p.summary || undefined;
-  return { title, description, alternates: { canonical: `/projectos/${p.slug}` }, openGraph: { title, description, images: [p.cover_url || '/og.png'] } };
+  return { title, description, alternates: { canonical: `/projectos/${p.slug}` }, openGraph: { title, description, images: [asset(p.cover_url) || '/og.png'] } };
 }
 export default async function Project({ params }: P) {
   const p = await getProject((await params).slug);

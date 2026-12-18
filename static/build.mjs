@@ -8,7 +8,7 @@ const out = process.argv[2] || 'index.html';
 const r = await esbuild.build({
   entryPoints: ['static/entry.tsx'], bundle: true, minify: true, write: false, outdir: 'x', jsx: 'automatic', format: 'iife', charset: 'utf8', logLevel: 'warning',
   alias: { 'next/link': './static/link.tsx', 'next/navigation': './static/navigation.ts' }, loader: { '.woff2': 'dataurl' },
-  define: { 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_SUPABASE_URL': JSON.stringify(process.env.SUPABASE_URL || ''), 'process.env.NEXT_PUBLIC_SUPABASE_KEY': '""', 'process.env.NEXT_PUBLIC_SITE_URL': '""', 'process.env.VERCEL_PROJECT_PRODUCTION_URL': '""' },
+  define: { 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_SUPABASE_URL': JSON.stringify(process.env.SUPABASE_URL || ''), 'process.env.NEXT_PUBLIC_SUPABASE_KEY': '""', 'process.env.NEXT_PUBLIC_STATIC': '"1"', 'process.env.NEXT_PUBLIC_SITE_URL': '""', 'process.env.VERCEL_PROJECT_PRODUCTION_URL': '""' },
 });
 let js = r.outputFiles.find((f) => f.path.endsWith('.js')).text;
 for (const n of ['logo', 'mark']) js = js.replaceAll(`"/${n}.png"`, `window.__${n}`);

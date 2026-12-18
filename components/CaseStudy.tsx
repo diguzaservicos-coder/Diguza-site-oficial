@@ -1,6 +1,6 @@
 import sanitize from 'sanitize-html';
 import { KINDS, METRICS } from '@/lib/config';
-import { fmtDate, lines } from '@/lib/util';
+import { asset, fmtDate, lines } from '@/lib/util';
 import Gallery from './Gallery';
 
 export const clean = (html: string) => sanitize(html || '', { allowedTags: ['h2', 'h3', 'p', 'div', 'br', 'b', 'strong', 'i', 'em', 'u', 'ul', 'ol', 'li', 'a', 'blockquote'], allowedAttributes: { a: ['href'] }, allowedSchemes: ['http', 'https', 'mailto'] });
@@ -20,7 +20,7 @@ export default function CaseStudy({ p, metrics = [] }: { p: any; metrics?: any[]
           <p className="eyebrow">{p.category?.name || KINDS[p.kind]}</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl">{p.title}</h1>
           {p.summary && <p className="mt-4 max-w-2xl text-lg text-white/70">{p.summary}</p>}
-          {p.cover_url && <img src={p.cover_url} alt={p.title} className="mt-10 max-h-[560px] w-full rounded-2xl object-cover" />}
+          {p.cover_url && <img src={asset(p.cover_url)} alt={p.title} className="mt-10 max-h-[560px] w-full rounded-2xl object-cover" />}
         </div>
       </div>
       <div className="wrap grid gap-12 py-14 lg:grid-cols-[1fr_280px]">

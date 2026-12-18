@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { asset } from '@/lib/util';
 import { ArrowRight } from 'lucide-react';
 import ProjectCard from '@/components/ProjectCard';
 import { db, getProjects, getServices, getSettings } from '@/lib/data';
@@ -24,7 +25,7 @@ export default async function Home() {
             </div>
           </div>
           {covers.length ? (
-            <div className="grid grid-cols-2 gap-3">{covers.map((p, i) => <Link key={p.id} href={`/projectos/${p.slug}`} className={`overflow-hidden rounded-2xl ${i === 0 ? 'col-span-2 aspect-video' : 'aspect-square'}`}><img src={p.cover_url} alt={p.title} className="h-full w-full object-cover transition duration-500 hover:scale-105" /></Link>)}</div>
+            <div className="grid grid-cols-2 gap-3">{covers.map((p, i) => <Link key={p.id} href={`/projectos/${p.slug}`} className={`overflow-hidden rounded-2xl ${i === 0 ? 'col-span-2 aspect-video' : 'aspect-square'}`}><img src={asset(p.cover_url)} alt={p.title} className="h-full w-full object-cover transition duration-500 hover:scale-105" /></Link>)}</div>
           ) : (
             <div className="hidden aspect-square place-items-center rounded-full border border-white/10 lg:grid"><div className="grid size-3/4 place-items-center rounded-full bg-white shadow-2xl"><img src="/mark.png" alt="" className="w-3/5" /></div></div>
           )}
